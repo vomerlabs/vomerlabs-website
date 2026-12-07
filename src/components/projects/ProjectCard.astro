@@ -1,6 +1,5 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import type { AstroComponentFactory } from "astro/runtime/server/index.js";
 import { Image } from "astro:assets";
 import ArrowIcon from "../ui/ArrowIcon.astro";
 import Button from "../ui/Button.astro";
@@ -9,14 +8,9 @@ import ProjectStatus from "../ui/ProjectStatus.astro";
 interface Props {
   project: CollectionEntry<"projects">;
   headingLevel?: 2 | 3;
-  previewComponent?: AstroComponentFactory;
 }
 
-const {
-  project,
-  headingLevel = 2,
-  previewComponent: PreviewComponent,
-} = Astro.props;
+const { project, headingLevel = 2 } = Astro.props;
 const Heading = `h${headingLevel}` as "h2" | "h3";
 const cardImage = project.data.cardImage ?? project.data.coverImage;
 const cardImageAlt = project.data.cardImage
@@ -33,14 +27,7 @@ const cardImageWidths = cardImage
   : [];
 ---
 
-<article
-  class:list={[
-    "project-item",
-    {
-      "with-preview": Boolean(PreviewComponent || cardImage),
-    },
-  ]}
->
+<article class:list={["project-item", { "with-image": Boolean(cardImage) }]}>
   <div class="project-copy">
     <div class="project-meta">
       <ProjectStatus status={project.data.status} />
@@ -65,32 +52,26 @@ const cardImageWidths = cardImage
       </Button>
     </div>
   </div>
-  {PreviewComponent ? (
-    <div class="project-preview">
-      <PreviewComponent />
-    </div>
-  ) : (
-    cardImage && (
-      <a
-        class="project-cover"
-        href={`/projects/${project.id}/`}
-        aria-label={`Read about ${project.data.title}`}
-      >
-        <Image
-          src={cardImage}
-          alt={cardImageAlt!}
-          width={cardImage.width}
-          height={Math.round((cardImage.width * 5) / 8)}
-          widths={cardImageWidths}
-          sizes="(min-width: 1240px) 600px, (min-width: 961px) calc(55vw - 84px), (min-width: 901px) calc(100vw - 104px), (min-width: 721px) calc(100vw - 120px), (min-width: 651px) calc(100vw - 88px), calc(100vw - 76px)"
-          format="webp"
-          quality={90}
-          layout="full-width"
-          fit="cover"
-          position="top"
-        />
-      </a>
-    )
+  {cardImage && (
+    <a
+      class="project-cover"
+      href={`/projects/${project.id}/`}
+      aria-label={`Read about ${project.data.title}`}
+    >
+      <Image
+        src={cardImage}
+        alt={cardImageAlt!}
+        width={cardImage.width}
+        height={Math.round((cardImage.width * 5) / 8)}
+        widths={cardImageWidths}
+        sizes="(min-width: 1240px) 600px, (min-width: 961px) calc(55vw - 84px), (min-width: 901px) calc(100vw - 104px), (min-width: 721px) calc(100vw - 120px), (min-width: 651px) calc(100vw - 88px), calc(100vw - 76px)"
+        format="webp"
+        quality={90}
+        layout="full-width"
+        fit="cover"
+        position="top"
+      />
+    </a>
   )}
 </article>
 
@@ -104,13 +85,12 @@ const cardImageWidths = cardImage
     color: var(--color-text);
   }
 
-  .with-preview {
+  .with-image {
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
     align-items: center;
   }
 
-  .project-copy,
-  .project-preview {
+  .project-copy {
     min-width: 0;
   }
 
@@ -200,7 +180,7 @@ const cardImageWidths = cardImage
   }
 
   @media (max-width: 60rem) {
-    .with-preview {
+    .with-image {
       grid-template-columns: minmax(0, 1fr);
       gap: var(--space-8);
     }

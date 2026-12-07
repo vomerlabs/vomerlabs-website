@@ -42,7 +42,7 @@ Follow the frontmatter with only the sections relevant to the work, such as “T
 | `demoUrl`, `repositoryUrl` | Optional absolute HTTP or HTTPS URLs |
 | `relatedNotes` | Optional Lab Note entry IDs; defaults to `[]` |
 
-Project details show category, publication date, optional update date, and nonempty tags alongside the written status. Dates are formatted in UTC to preserve the authored calendar day. Demo and source links appear only when their URLs are supplied and open through ordinary same-tab navigation. Home and the Projects index share `ProjectCard`, including status, category, description, tags, and an About this project link. Cards show a supplied component preview first, then `cardImage`, then `coverImage`; without a component or image, the card contains only its text and actions.
+Project details show category, publication date, optional update date, and nonempty tags alongside the written status. Dates are formatted in UTC to preserve the authored calendar day. Demo and source links appear only when their URLs are supplied and open through ordinary same-tab navigation. Home and the Projects index share `ProjectCard`, including status, a linked title, description, optional tags, and an About this project link. Cards use `cardImage` first, then `coverImage`. If neither image is supplied, the card shows its text and actions.
 
 A project can point to published Lab Notes with `relatedNotes: [a-small-deliberate-start]`; the value is the note’s file name. Project details render related notes after the body, using the same list treatment as a note’s related projects. Only published notes appear; draft or missing references are omitted. This mirrors the Lab Notes `relatedProjects` field.
 
@@ -95,26 +95,6 @@ cardImageAlt: "VomerLabs homepage showing the studio introduction and Think, Bui
 ```
 
 Use a 16:10 WebP image, preferably 2000 × 1250px (1600 × 1000px is a suitable minimum). Cards use responsive WebP candidates at 320, 640, 960, 1280, 1600 and 2000px, plus the source width when different, without upscaling the source. Their `sizes` match the desktop image column and the stacked layout below 960px. Images have intrinsic dimensions, top-aligned 16:10 cropping and a link to the project. `cardImage` takes precedence over `coverImage`; each uses its corresponding alternative text. The VomerLabs screenshot is a manually refreshed static asset with capture provenance stored alongside it.
-
-### Component previews
-
-`ProjectCard` accepts an optional `previewComponent` prop, typed as Astro's `AstroComponentFactory`. It renders the component without additional props. Component previews take precedence over both image fields and keep their natural height; only images use the 16:10 crop. There is no client-side preview switch or additional JavaScript.
-
-```astro
----
-import ProjectCard from '../components/projects/ProjectCard.astro';
-import WebsiteBuildPreview from '../components/projects/WebsiteBuildPreview.astro';
-const { project } = Astro.props;
----
-
-<!-- Component preview, even when the project has an image -->
-<ProjectCard project={project} previewComponent={WebsiteBuildPreview} />
-
-<!-- Omit the component prop to use the image fallback -->
-<ProjectCard project={project} />
-```
-
-Home and the Projects listing pass `previewComponent` from the shared mapping in `src/config/project-previews.ts`. The VomerLabs website currently maps to `WebsiteBuildPreview`. Remove its mapping entry to show the saved homepage screenshot on both listings; add entries with imported Astro components for other projects. This selection stays in code, without content-schema changes or project-specific logic inside `ProjectCard`. Project detail pages are unaffected.
 
 Wrap rendered Markdown/MDX in `Prose` to contain typography:
 

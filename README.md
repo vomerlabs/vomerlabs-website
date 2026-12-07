@@ -36,7 +36,7 @@ src/
     content/                 Formatted dates and scoped Markdown typography
     home/                    Featured projects and recent Lab Notes sections
     lab-notes/               Shared note preview rows
-    projects/                Shared project cards and website build preview
+    projects/                Shared project cards
     site/                    Header, footer, contact band, and page intro
     ui/                      Buttons, action links, status, and arrow icon
   config/site.ts             Studio identity, language, and contact email
@@ -73,7 +73,7 @@ Pages load content and compose components. Shared components follow real repeate
 
 The current content is available at `/projects/vomerlabs-website/` and `/lab-notes/sample-keeping-a-website-simple/`. The note is sample content, not an additional claim of real studio work; replace it or set `draft: true` when it is no longer needed.
 
-Home and Projects share `ProjectCard`, using h3 and h2 card titles respectively. Cards include status, category, description, tags, a secondary About this project button, optional external links, and a supplied cover or the website-specific build preview. Home and Lab Notes share `NotePreview`, with dates, optional estimated reading time, descriptions, topic chips, and h3/h2 titles. Each listing keeps its own empty state.
+Home and Projects share `ProjectCard`, using h3 and h2 card titles respectively. Cards include status, a linked title, description, optional tags, and an About this project button. They use the card image when supplied and fall back to the cover image. Home and Lab Notes share `NotePreview`, with dates, optional estimated reading time, descriptions, topic chips, and h3/h2 titles. Each listing keeps its own empty state.
 
 `getProjects()` and `getFeaturedProjects()` sort by publication date, newest first. `getFeaturedProjects()` selects entries with `featured: true`. `getPublishedLabNotes()` excludes drafts and supplies both note listings and static article paths. Equal dates use entry IDs for stable ordering. Dates do not schedule publication. See [content authoring](docs/content-authoring.md) for schemas, images, related projects and notes, and publishing.
 
