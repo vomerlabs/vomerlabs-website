@@ -1,4 +1,4 @@
-/** Shared identity only. Add a verified production URL to astro.config.mjs at launch. */
+/** Shared studio identity. The production URL is set in astro.config.mjs. */
 export const site = {
   name: 'VomerLabs',
   tagline: 'Ideas into useful things.',

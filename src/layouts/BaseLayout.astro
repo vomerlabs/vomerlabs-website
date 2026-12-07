@@ -10,19 +10,36 @@ interface Props {
   title: string;
   description: string;
   canonical?: string | URL;
+  ogType?: 'website' | 'article';
   showContactBand?: boolean;
   sharingImage?: {
     src: string | URL;
     alt: string;
+    width?: number;
+    height?: number;
   };
 }
 
-const { title, description, canonical, sharingImage, showContactBand = true } = Astro.props;
+const {
+  title,
+  description,
+  canonical,
+  ogType = 'website',
+  sharingImage = {
+    src: '/og-vomerlabs.png',
+    alt: 'VomerLabs wordmark',
+    width: 1200,
+    height: 630,
+  },
+  showContactBand = true,
+} = Astro.props;
 const pageTitle = title === site.name ? title : `${title} | ${site.name}`;
-const canonicalUrl = canonical ?? (Astro.site && new URL(Astro.url.pathname, Astro.site));
-const imageUrl = sharingImage && (
-  Astro.site ? new URL(sharingImage.src, Astro.site) : sharingImage.src
-);
+const canonicalUrl = Astro.site
+  ? new URL(canonical ?? Astro.url.pathname, Astro.site)
+  : canonical;
+const imageUrl = URL.canParse(sharingImage.src, Astro.site)
+  ? new URL(sharingImage.src, Astro.site)
+  : undefined;
 ---
 
 <!doctype html>
@@ -38,14 +55,16 @@ const imageUrl = sharingImage && (
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href={displayFont} as="font" type="font/ttf" crossorigin="anonymous" />
     {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
-    {sharingImage && (
+    {imageUrl && (
       <>
-        <meta property="og:image" content={imageUrl?.toString()} />
+        <meta property="og:image" content={imageUrl.toString()} />
+        {sharingImage.width && <meta property="og:image:width" content={String(sharingImage.width)} />}
+        {sharingImage.height && <meta property="og:image:height" content={String(sharingImage.height)} />}
         <meta property="og:image:alt" content={sharingImage.alt} />
       </>
     )}

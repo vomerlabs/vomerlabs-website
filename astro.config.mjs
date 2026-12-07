@@ -4,6 +4,7 @@ import mdx from "@astrojs/mdx";
 
 // https://astro.build/config
 export default defineConfig({
+  site: "https://vomerlabs.com/",
   output: "static",
   trailingSlash: "always",
   integrations: [mdx()],

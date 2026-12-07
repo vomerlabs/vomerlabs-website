@@ -1,6 +1,6 @@
 ---
 import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
-import { Image } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SiteHeader from '../../components/site/SiteHeader.astro';
@@ -22,6 +22,24 @@ export const getStaticPaths = (async () => {
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const { project } = Astro.props;
 const { data } = project;
+const shareSource = data.cardImage ?? data.coverImage;
+const shareAlt = data.cardImage ? data.cardImageAlt : data.coverImageAlt;
+const shareWidth = 1200;
+const shareHeight = 630;
+const shareImage = shareSource && await getImage({
+  src: shareSource,
+  width: shareWidth,
+  height: shareHeight,
+  format: 'jpeg',
+  fit: 'cover',
+  position: 'top',
+});
+const sharingImage = shareImage && {
+  src: shareImage.src,
+  alt: shareAlt!,
+  width: shareWidth,
+  height: shareHeight,
+};
 const { Content } = await render(project);
 const relatedNoteIds = new Set(data.relatedNotes.map(({ id }) => id));
 const relatedNotes =
@@ -30,7 +48,7 @@ const relatedNotes =
     : [];
 ---
 
-<BaseLayout title={data.title} description={data.description}>
+<BaseLayout title={data.title} description={data.description} sharingImage={sharingImage}>
   <SiteHeader slot="header" />
   <article>
     <header class="introduction">

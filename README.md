@@ -93,14 +93,16 @@ See [UI usage and token conventions](src/components/ui/README.md) and [DESIGN.md
 
 ## Layout interface
 
-`BaseLayout` requires `title` and `description`. Optional props are `canonical`, `sharingImage: { src, alt }`, and `showContactBand` (default `true`). The default slot renders inside `<main id="main-content">`; named `header`, `footer`, and `head` slots supply the shell and additional metadata. Pages own their headings.
+`BaseLayout` requires `title` and `description`. Optional props include `canonical`, `ogType` (defaults to `website`), `sharingImage` (accepts `src`, `alt`, and optional `width` and `height`), and `showContactBand` (defaults to `true`). The default slot renders inside `<main id="main-content">`. Named `header`, `footer`, and `head` slots supply the shell and additional metadata. Pages own their headings.
 
 The layout renders `ContactBand` after the main content and before the footer. Contact uses `showContactBand={false}`. `SiteFooter` accepts `showDivider` for its optional top separator; Contact enables the separator. Back to top targets the shared `#main-content` skip target. `StudioPageIntro` supplies the shared About, Contact, Projects, and Lab Notes heroes with `label`, `description`, a heading slot, and optional `showDivider` (default `true`). The two indexes disable that hero divider.
 
-The layout appends the studio name to page titles while avoiding duplication on Home. A verified Astro `site` URL enables automatic canonical URLs. Until configured, no domain is assumed. Pass a public image URL or processed image `.src` to `sharingImage`, rather than an image metadata object.
+The layout appends the studio name to page titles while avoiding duplication on Home. Astro's `site` setting supplies the production origin for canonical URLs and Open Graph images. The canonical link and `og:url` use the same URL, including any page-level override. Lab Note detail pages use the `article` Open Graph type.
+
+The default share image is the 1200 × 630 VomerLabs wordmark in `public/og-vomerlabs.png`. Project detail pages use their card screenshot or fall back to their cover image, rendered as a top-aligned 1200 × 630 JPEG with the source image's alt text. Projects with neither image use the wordmark. Pass a public image URL or a processed image's `.src` to `sharingImage`.
 
 ## Launch work
 
-Choose the host and verified production URL, then configure canonical/sharing metadata, sitemap/robots, social imagery, and static-host 404 behavior. Preserve missing-page HTTP 404 responses rather than rewriting every unknown URL to a successful page. Verify delivery for `hi@vomerlabs.com`; the repository currently supplies direct email links and no form, analytics, or response-time promise.
+Configure the sitemap, robots rules, and static-host 404 behavior. Preserve missing-page HTTP 404 responses rather than rewriting every unknown URL to a successful page. Verify delivery for `hi@vomerlabs.com`; the repository currently supplies direct email links and no form, analytics, or response-time promise.
 
 Add real projects and writing when supplied, and replace or hide the sample note before a production release. Keep About focused on the studio without invented biography, credentials, or results. The selected Working Index identity and existing review artifacts remain the baseline; current constraints stay in this README and in [PRODUCT.md](PRODUCT.md).
