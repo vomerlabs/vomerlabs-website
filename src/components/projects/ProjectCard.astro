@@ -167,13 +167,23 @@ const cardImageWidths = cardImage
   .project-cover {
     display: block;
     min-width: 0;
+    background: #f5f3ee;
+    background: #f5f3ee;
+    background: linear-gradient(
+      90deg,
+      rgba(245, 243, 238, 1) 0%,
+      rgba(238, 236, 229, 1) 50%,
+      rgba(198, 242, 119, 0.2) 100%
+    );
+    padding: 40px;
+    border-radius: var(--radius-small);
   }
 
   .project-cover :global(img) {
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 8 / 5;
+    aspect-ratio: 16 / 9;
     object-fit: cover;
     object-position: top;
     border-radius: var(--radius-small);

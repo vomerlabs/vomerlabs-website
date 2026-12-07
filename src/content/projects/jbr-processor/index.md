@@ -4,7 +4,7 @@ description: "An app that filters patient records and generates monthly reports 
 status: live
 category: Software
 featured: true
-cardImage: "./jbr-processor-homepage.jpg"
+cardImage: "./jbr-processor-homepage.webp"
 cardImageAlt: "JBR Workbook Processor homepage with an Excel workbook upload panel"
 publishedAt: 2026-12-07
 tags: [Astro, FastAPI, Excel, Automation]
