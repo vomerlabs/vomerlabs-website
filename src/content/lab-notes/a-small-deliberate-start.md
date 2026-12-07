@@ -26,7 +26,7 @@ title: A useful tool
 description: What it does and who it helps.
 status: in-progress
 category: Software
-publishedAt: 2026-11-18
+publishedAt: 2026-12-04
 tags: [Astro]
 ---
 This is a project md file
@@ -38,7 +38,7 @@ This is a project md file
 ---
 title: A useful discovery
 description: What changed, and why it matters.
-publishedAt: 2026-11-18
+publishedAt: 2026-12-05
 draft: true
 tags: [Build notes]
 relatedProjects: [a-useful-tool]
