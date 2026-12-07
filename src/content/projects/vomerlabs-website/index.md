@@ -9,8 +9,7 @@ cardImageAlt: VomerLabs home page screenshot
 publishedAt: 2026-12-04
 demoUrl: https://vomerlabs.com/
 repositoryUrl: https://github.com/vomerlabs/vomerlabs-website
-tags:
-  - Website
+tags: [Website, Astro]
 relatedNotes: [a-small-deliberate-start]
 ---
 
