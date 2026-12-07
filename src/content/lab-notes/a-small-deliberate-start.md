@@ -1,7 +1,7 @@
 ---
 title: A small, deliberate starting point
 description: "How this site was built: static pages, markdown files, a quiet look, and room to grow."
-publishedAt: 2026-11-18
+publishedAt: 2026-12-04
 tags: [Build Notes, Website, Decisions]
 relatedProjects: [vomerlabs-website]
 ---
