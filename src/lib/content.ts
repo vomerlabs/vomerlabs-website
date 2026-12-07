@@ -16,11 +16,7 @@ export async function getProjects(): Promise<CollectionEntry<'projects'>[]> {
 export async function getFeaturedProjects(): Promise<CollectionEntry<'projects'>[]> {
   const projects = await getCollection('projects', ({ data }) => data.featured);
 
-  return projects.sort((a, b) => {
-    const aOrder = a.data.featuredOrder ?? Number.POSITIVE_INFINITY;
-    const bOrder = b.data.featuredOrder ?? Number.POSITIVE_INFINITY;
-    return (aOrder === bOrder ? 0 : aOrder - bOrder) || newestFirst(a, b);
-  });
+  return projects.sort(newestFirst);
 }
 
 /** Use this helper for listings and getStaticPaths so drafts never receive public routes. */

@@ -28,7 +28,6 @@ const projects = defineCollection({
         status: z.enum(['live', 'prototype', 'experiment', 'in-progress']),
         category: z.string().trim().min(1),
         featured: z.boolean().default(false),
-        featuredOrder: z.number().int().nonnegative().optional(),
         cardImage: image().optional(),
         cardImageAlt: z.string().trim().min(1).optional(),
         coverImage: image().optional(),

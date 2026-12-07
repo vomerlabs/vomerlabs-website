@@ -34,7 +34,6 @@ Follow the frontmatter with only the sections relevant to the work, such as “T
 | `publishedAt` | Required publication date |
 | `updatedAt` | Optional last-updated date |
 | `featured` | Defaults to `false` |
-| `featuredOrder` | Optional nonnegative integer; lower numbers appear first |
 | `tags` | Optional list of nonempty text values; defaults to `[]` |
 | `cardImage` | Optional local image for project cards only; takes precedence over the cover |
 | `cardImageAlt` | Required, nonempty alternative text when a card image is supplied |
@@ -137,7 +136,7 @@ The import path depends on the consuming file. The wrapper's styles cover headin
 Use the helpers from `src/lib/content.ts` rather than duplicating filtering and sorting in pages:
 
 - `getProjects()` returns all projects, newest publication first.
-- `getFeaturedProjects()` returns only featured projects, ordered by `featuredOrder` ascending. Unspecified orders come last; equal orders fall back to newest publication first.
+- `getFeaturedProjects()` returns projects marked `featured: true`, newest publication first.
 - `getPublishedLabNotes()` returns only nondraft notes, newest publication first.
 
 Equal publication dates use entry IDs for deterministic ordering. Generated `CollectionEntry<'projects'>` and `CollectionEntry<'lab-notes'>` types are the metadata interfaces; do not maintain parallel hand-written versions.

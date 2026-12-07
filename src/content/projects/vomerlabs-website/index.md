@@ -4,7 +4,6 @@ description: "The lab’s first project: a home for the lab, its projects, and t
 status: live
 category: Website
 featured: true
-featuredOrder: 0
 cardImage: "./vomerlabs-homepage.webp"
 cardImageAlt: VomerLabs home page screenshot
 publishedAt: 2026-12-04
