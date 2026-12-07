@@ -5,9 +5,9 @@ status: live
 category: Website
 featured: true
 featuredOrder: 0
-cardImage: ../../assets/projects/vomerlabs-homepage.webp
+cardImage: "./vomerlabs-homepage.webp"
 cardImageAlt: VomerLabs home page screenshot
-publishedAt: 2026-11-18
+publishedAt: 2026-12-04
 demoUrl: https://vomerlabs.com/
 repositoryUrl: https://github.com/vomerlabs/vomerlabs-website
 tags:
